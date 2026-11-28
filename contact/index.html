@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Me joindre | Pier-Marc Raymond, courtier hypothécaire</title>
 <meta name="description" content="Téléphone, courriel, adresse du bureau à Sherbrooke, prise de rendez-vous et préqualification en ligne. Pier-Marc Raymond, courtier hypothécaire, Équipe Synergie.">
 <link rel="canonical" href="https://piermarcraymond.ca/contact/">
@@ -59,6 +60,7 @@ p{margin:0}
 
 .draft{background:var(--gold-soft);color:var(--ink);font-size:.92rem;padding-block:10px;border-bottom:1px solid var(--line)}
 .draft b{color:var(--todo)}
+html{scroll-padding-top:84px}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
@@ -71,11 +73,11 @@ nav.menu a:hover{color:var(--lake)}
 header.top .btn{padding:9px 18px;font-size:.92rem}
 .hero-rappel{margin:14px 0 0;font-size:.98rem;color:var(--muted)}.hero-rappel a{font-weight:700;color:var(--ink)}
 
-.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
 .hero>*{min-width:0}
 .hero h1 em{font-style:normal;color:var(--lake)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
-.portrait{display:block;width:100%;height:auto;aspect-ratio:2/3;max-width:100%;border-radius:16px;object-fit:cover;object-position:50% 0;background:var(--line)}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;max-width:100%;border-radius:16px;object-fit:cover;object-position:50% 12%;background:var(--line)}
 .office{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:var(--line)}
 .todo{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--todo)}
 .contact{display:flex;flex-direction:column;gap:6px;font-size:.98rem}
@@ -105,7 +107,7 @@ header.top .btn{padding:9px 18px;font-size:.92rem}
 .door{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .door ul{margin:0;padding-left:18px;color:var(--muted);font-size:.97rem;display:flex;flex-direction:column;gap:4px}
 .door a{margin-top:auto;font-weight:700;color:var(--lake)}
-.door a.more{margin-top:4px;font-weight:600;color:var(--muted);text-decoration:underline}
+.door a.more{margin-top:auto;font-weight:600;color:var(--muted);text-decoration:underline}
 .door a.more+a{margin-top:0}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
@@ -141,6 +143,8 @@ footer{background:var(--pine);color:var(--on-pine-muted);font-size:.9rem}
 footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-block:44px}
 footer strong{color:var(--on-pine);font-family:var(--display);font-size:1.1rem;display:block;margin-bottom:6px}
 footer a{color:var(--on-pine)}
+footer .wrap>div{line-height:1.65}
+footer .fsep{display:block;height:12px}
 footer .legal{grid-column:1/-1;border-top:1px solid var(--on-pine-muted);padding-top:16px;font-size:.82rem}
 
 @media (max-width:1100px){nav.menu{display:none}}
@@ -183,6 +187,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--on-pine-muted);padding
 .field input,.field select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;min-width:0}
 .field input:focus,.field select:focus{border-color:var(--lake);outline:none}
 .unit{position:relative}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .unit input{padding-right:42px}
 .unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
 .unit.pre input{padding-left:34px;padding-right:14px}
@@ -208,13 +213,13 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Me joindre", "inLanguage": "fr-CA"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://piermarcraymond.ca/"}, {"@type": "ListItem", "position": 2, "name": "Me joindre", "item": "https://piermarcraymond.ca/contact/"}]}</script>
 
-<style>.hdr-tel{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;margin-left:auto;margin-right:12px}@media (max-width:620px){.hdr-tel{display:none}}</style><style>.mp-logo{grid-column:1/-1;background:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%}.mp-logo img{display:block;height:34px;width:auto;max-width:100%}.card .mp-logo{margin-top:14px;padding:10px 14px;background:#fff;align-self:flex-start}.card .mp-logo img{height:34px}</style></head>
+<style>.hdr-tel{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;margin-left:auto;margin-right:12px}@media (max-width:620px){.hdr-tel{display:none}}</style><style>nav.menu{display:flex;gap:10px;flex-wrap:nowrap;font-weight:600;font-size:.85rem;white-space:nowrap}header.top .wrap{gap:10px}nav.menu a{text-decoration:none}nav.menu a:hover{color:var(--lake)}.burger{display:none;align-items:center;gap:8px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;padding:8px 14px;cursor:pointer}.mpanel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(0,0,0,.08);padding:6px max(16px,env(safe-area-inset-left,0px)) 14px}.mpanel.open{display:block}.mpanel a{display:block;padding:14px 4px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}.mpanel a:last-child{border-bottom:0}@media (max-width:1239px){.burger{display:inline-flex}nav.menu{display:none!important}.hdr-tel{margin-left:auto}}@media (min-width:1240px){.mpanel{display:none!important}}@media (max-width:900px){.hdr-tel{display:none}header.top .wrap>.btn{margin-left:auto}}@media (max-width:700px){header.top .wrap>.btn{display:none}.burger{margin-left:auto}}</style><style>a.addr{text-decoration:underline;text-underline-offset:3px}</style><style>.mp-logo{grid-column:1/-1;background:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%}.mp-logo img{display:block;height:34px;width:auto;max-width:100%}.card .mp-logo{margin-top:14px;padding:10px 14px;background:#fff;align-self:flex-start}.card .mp-logo img{height:34px}</style></head>
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="../../" style="text-decoration:none"><strong>Pier-Marc Raymond</strong><span>Courtier hypothécaire, Multi-Prêts Hypothèques</span></a>
+  <a class="brand" href="../../" style="text-decoration:none"><strong>Pier-Marc Raymond</strong><span>Courtier hypothécaire, Multi-Prêts Hypothèques</span></a><nav class="menu" aria-label="Sections"><a href="../../">Accueil</a><a href="../../#projets">Votre projet</a><a href="../../#taux">Taux</a><a href="../../#outils">Outils</a><a href="../../#secteurs">Secteurs</a><a href="../../#faq">Questions</a><a href="../../#rappel">Contact</a></nav>
   <a class="hdr-tel" href="tel:+18196781087">819 678-1087</a><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a>
-</div></header>
+<button class="burger" type="button" aria-expanded="false" aria-controls="mpanel"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menu</button><div class="mpanel" id="mpanel" role="navigation" aria-label="Menu"><a href="../../">Accueil</a><a href="../../#projets">Votre projet</a><a href="../../#taux">Taux</a><a href="../../#outils">Outils</a><a href="../../#secteurs">Secteurs</a><a href="../../#faq">Questions</a><a href="../../#rappel">Contact</a></div></div></header>
 <main>
 <div class="wrap crumbs"><a href="../../">Accueil</a> / Contact</div>
 <section class="pagehead"><div class="wrap stack">
@@ -298,14 +303,16 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="cta">
   <h2>Un proche achète ou renouvelle ?</h2>
-  <p>Donnez-lui mon numéro ou écrivez-moi son nom. Je prendrai soin de lui comme de vous.</p>
+  <p>Donnez-lui mes coordonnées. Je prendrai soin de lui comme je prends soin de vous.</p>
 </div></div></section>
 </main>
 <footer><div class="wrap">
   <div><strong>Pier-Marc Raymond</strong>Courtier hypothécaire<br>Multi-Prêts Hypothèques, Équipe Synergie</div>
-  <div><strong>Me joindre</strong>819 678-1087 (textos bienvenus)<br>pmraymond@multi-prets.ca<br>2100, rue King Ouest, bureau 40<br>Sherbrooke (Québec) J1J 2E8<br>(sur rendez-vous seulement)</div>
-  <div><strong>Outils</strong><a href="../outils/">Mes calculatrices</a><br><a href="../taux/">Taux du jour</a><br><a href="../a-propos/">À propos</a><br><a href="../guides/">Guides</a><br><a href="../aides-premiers-acheteurs/">Aides pour premiers acheteurs</a><br><a href="../contact/">Contact</a><br><a href="../confidentialite/">Confidentialité</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/prequalification-hypothecaire/">Préqualification</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/demande-en-ligne/">Demande en ligne</a></div>
-  <div class="mp-logo foot"><img src="../img/multi-prets-equipe-synergie.png" alt="Multi-Prêts Hypothèques, Équipe Synergie" width="720" height="110" loading="lazy"></div><div class="legal">Pier-Marc Raymond est courtier hypothécaire pour Multi-Prêts Hypothèques. Le courtage hypothécaire est encadré par l'Autorité des marchés financiers. Certificat AMF no 271058. Les taux, montants et estimations affichés sur ce site, y compris ceux des calculatrices, sont fournis à titre indicatif et peuvent changer sans préavis. Ils ne constituent ni une offre de crédit, ni une préapprobation, ni un conseil financier, fiscal ou juridique, et toute demande est sujette à l'approbation du prêteur.</div>
+  <div><strong>Me joindre</strong>819 678-1087 (textos bienvenus)<br>pmraymond@multi-prets.ca<span class="fsep"></span>2100, rue King Ouest, bureau 40<br>Sherbrooke (Québec) J1J 2E8<br>(sur rendez-vous seulement)</div>
+  <div><strong>Sur ce site</strong><a href="../../">Accueil</a><br><a href="../outils/">Mes calculatrices</a><br><a href="../taux/">Taux du jour</a><br><a href="../a-propos/">À propos</a><br><a href="../guides/">Guides</a><br><a href="../aides-premiers-acheteurs/">Aides pour premiers acheteurs</a><br><a href="../contact/">Contact</a><span class="fsep"></span><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/prequalification-hypothecaire/">Préqualification</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/demande-en-ligne/">Demande en ligne</a></div>
+  <div class="mp-logo foot"><img src="../img/multi-prets-equipe-synergie.png" alt="Multi-Prêts Hypothèques, Équipe Synergie" width="720" height="110" loading="lazy"></div><div class="legal">Pier-Marc Raymond est courtier hypothécaire pour Multi-Prêts Hypothèques. Multi-Prêts est un cabinet de courtage hypothécaire, pas un prêteur. Le courtage hypothécaire est encadré par l'Autorité des marchés financiers. Certificat AMF no 271058. Les taux, montants et estimations affichés sur ce site, y compris ceux des calculatrices, sont fournis à titre indicatif et peuvent changer sans préavis. Ils ne constituent ni une offre de crédit, ni une préapprobation, ni un conseil financier, fiscal ou juridique, et toute demande est sujette à l'approbation du prêteur. <a href="../confidentialite/">Politique de confidentialité</a>.</div>
 </div></footer>
 <nav class="stickycta" aria-label="Actions rapides"><a class="btn ghost" href="tel:+18196781087">Appeler</a><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Rendez-vous</a></nav>
+<script>(function(){var b=document.querySelector('.burger'),p=document.getElementById('mpanel');if(b&&p){function c(){p.classList.remove('open');b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});p.addEventListener('click',function(e){if(e.target.tagName==='A')c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()});document.addEventListener('click',function(e){if(!p.contains(e.target))c()})}})();</script>
+<script>(function(){var u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)){document.querySelectorAll('a.addr').forEach(function(a){a.href='https://maps.apple.com/?q=2100+rue+King+Ouest+Sherbrooke+QC+J1J+2E8'})}})();</script>
 </body></html>

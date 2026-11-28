@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Calculatrice louer ou acheter | Pier-Marc Raymond</title>
 <meta name="description" content="Comparez le patrimoine d'un acheteur et d'un locataire qui place la différence, avec vos hypothèses sur le loyer, la valeur de la propriété et le rendement.">
 <link rel="canonical" href="https://piermarcraymond.ca/louer-ou-acheter/">
@@ -59,6 +60,7 @@ p{margin:0}
 
 .draft{background:var(--gold-soft);color:var(--ink);font-size:.92rem;padding-block:10px;border-bottom:1px solid var(--line)}
 .draft b{color:var(--todo)}
+html{scroll-padding-top:84px}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
@@ -71,11 +73,11 @@ nav.menu a:hover{color:var(--lake)}
 header.top .btn{padding:9px 18px;font-size:.92rem}
 .hero-rappel{margin:14px 0 0;font-size:.98rem;color:var(--muted)}.hero-rappel a{font-weight:700;color:var(--ink)}
 
-.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
 .hero>*{min-width:0}
 .hero h1 em{font-style:normal;color:var(--lake)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
-.portrait{display:block;width:100%;height:auto;aspect-ratio:2/3;max-width:100%;border-radius:16px;object-fit:cover;object-position:50% 0;background:var(--line)}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;max-width:100%;border-radius:16px;object-fit:cover;object-position:50% 12%;background:var(--line)}
 .office{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:var(--line)}
 .todo{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--todo)}
 .contact{display:flex;flex-direction:column;gap:6px;font-size:.98rem}
@@ -105,7 +107,7 @@ header.top .btn{padding:9px 18px;font-size:.92rem}
 .door{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .door ul{margin:0;padding-left:18px;color:var(--muted);font-size:.97rem;display:flex;flex-direction:column;gap:4px}
 .door a{margin-top:auto;font-weight:700;color:var(--lake)}
-.door a.more{margin-top:4px;font-weight:600;color:var(--muted);text-decoration:underline}
+.door a.more{margin-top:auto;font-weight:600;color:var(--muted);text-decoration:underline}
 .door a.more+a{margin-top:0}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
@@ -141,6 +143,8 @@ footer{background:var(--pine);color:var(--on-pine-muted);font-size:.9rem}
 footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-block:44px}
 footer strong{color:var(--on-pine);font-family:var(--display);font-size:1.1rem;display:block;margin-bottom:6px}
 footer a{color:var(--on-pine)}
+footer .wrap>div{line-height:1.65}
+footer .fsep{display:block;height:12px}
 footer .legal{grid-column:1/-1;border-top:1px solid var(--on-pine-muted);padding-top:16px;font-size:.82rem}
 
 @media (max-width:1100px){nav.menu{display:none}}
@@ -183,6 +187,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--on-pine-muted);padding
 .field input,.field select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;min-width:0}
 .field input:focus,.field select:focus{border-color:var(--lake);outline:none}
 .unit{position:relative}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .unit input{padding-right:42px}
 .unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
 .unit.pre input{padding-left:34px;padding-right:14px}
@@ -208,13 +213,13 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Louer ou acheter ?", "url": "https://piermarcraymond.ca/louer-ou-acheter/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "fr-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "author": {"@type": "Person", "name": "Pier-Marc Raymond"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://piermarcraymond.ca/"}, {"@type": "ListItem", "position": 2, "name": "Calculatrice louer ou acheter", "item": "https://piermarcraymond.ca/louer-ou-acheter/"}]}</script>
 
-<style>.hdr-tel{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;margin-left:auto;margin-right:12px}@media (max-width:620px){.hdr-tel{display:none}}</style><style>.mp-logo{grid-column:1/-1;background:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%}.mp-logo img{display:block;height:34px;width:auto;max-width:100%}.card .mp-logo{margin-top:14px;padding:10px 14px;background:#fff;align-self:flex-start}.card .mp-logo img{height:34px}</style></head>
+<style>.hdr-tel{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;margin-left:auto;margin-right:12px}@media (max-width:620px){.hdr-tel{display:none}}</style><style>nav.menu{display:flex;gap:10px;flex-wrap:nowrap;font-weight:600;font-size:.85rem;white-space:nowrap}header.top .wrap{gap:10px}nav.menu a{text-decoration:none}nav.menu a:hover{color:var(--lake)}.burger{display:none;align-items:center;gap:8px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;padding:8px 14px;cursor:pointer}.mpanel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(0,0,0,.08);padding:6px max(16px,env(safe-area-inset-left,0px)) 14px}.mpanel.open{display:block}.mpanel a{display:block;padding:14px 4px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}.mpanel a:last-child{border-bottom:0}@media (max-width:1239px){.burger{display:inline-flex}nav.menu{display:none!important}.hdr-tel{margin-left:auto}}@media (min-width:1240px){.mpanel{display:none!important}}@media (max-width:900px){.hdr-tel{display:none}header.top .wrap>.btn{margin-left:auto}}@media (max-width:700px){header.top .wrap>.btn{display:none}.burger{margin-left:auto}}</style><style>.cta .rappel-hint{margin:0;font-size:.98rem}.cta .rappel-hint a{color:var(--on-pine);font-weight:700;text-decoration:underline;text-underline-offset:3px}</style><style>a.addr{text-decoration:underline;text-underline-offset:3px}</style><style>.mp-logo{grid-column:1/-1;background:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%}.mp-logo img{display:block;height:34px;width:auto;max-width:100%}.card .mp-logo{margin-top:14px;padding:10px 14px;background:#fff;align-self:flex-start}.card .mp-logo img{height:34px}</style></head>
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="../../" style="text-decoration:none"><strong>Pier-Marc Raymond</strong><span>Courtier hypothécaire, Multi-Prêts Hypothèques</span></a>
+  <a class="brand" href="../../" style="text-decoration:none"><strong>Pier-Marc Raymond</strong><span>Courtier hypothécaire, Multi-Prêts Hypothèques</span></a><nav class="menu" aria-label="Sections"><a href="../../">Accueil</a><a href="../../#projets">Votre projet</a><a href="../../#taux">Taux</a><a href="../../#outils">Outils</a><a href="../../#secteurs">Secteurs</a><a href="../../#faq">Questions</a><a href="../../#rappel">Contact</a></nav>
   <a class="hdr-tel" href="tel:+18196781087">819 678-1087</a><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a>
-</div></header>
+<button class="burger" type="button" aria-expanded="false" aria-controls="mpanel"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menu</button><div class="mpanel" id="mpanel" role="navigation" aria-label="Menu"><a href="../../">Accueil</a><a href="../../#projets">Votre projet</a><a href="../../#taux">Taux</a><a href="../../#outils">Outils</a><a href="../../#secteurs">Secteurs</a><a href="../../#faq">Questions</a><a href="../../#rappel">Contact</a></div></div></header>
 <main>
 <div class="wrap crumbs"><a href="../../">Accueil</a> / <a href="../outils/">Outils</a> / Louer ou acheter</div>
 <section class="pagehead"><div class="wrap stack">
@@ -223,7 +228,7 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
   <p class="lead">Comparez ce que vous auriez en achetant avec ce que vous auriez en louant et en plaçant la différence, selon vos propres hypothèses.</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap calc">
-  <form class="form" onsubmit="return false" novalidate aria-label="Paramètres du calcul"><h2 class="full" style="font-size:1.05rem">Achat</h2><div class="field"><label for="prix">Prix de la propriété</label><div class="unit pre"><span>$</span><input id="prix" inputmode="decimal" autocomplete="off" value="400000"></div></div><div class="field"><label for="mise">Mise de fonds</label><div class="unit pre"><span>$</span><input id="mise" inputmode="decimal" autocomplete="off" value="40000"></div></div><div class="field"><label for="taux">Taux d'intérêt</label><div class="unit"><input id="taux" inputmode="decimal" autocomplete="off" value="5,00"><span>%</span></div></div><div class="field"><label for="amort">Amortissement</label><select id="amort"><option value="15">15 ans</option><option value="20">20 ans</option><option value="25" selected>25 ans</option><option value="30">30 ans</option></select></div><div class="field"><label for="taxes">Taxes foncières annuelles</label><div class="unit pre"><span>$</span><input id="taxes" inputmode="decimal" autocomplete="off" value="3200"></div></div><div class="field"><label for="ass">Assurance habitation annuelle</label><div class="unit pre"><span>$</span><input id="ass" inputmode="decimal" autocomplete="off" value="1200"></div></div><div class="field"><label for="ent">Entretien annuel</label><div class="unit"><input id="ent" inputmode="decimal" autocomplete="off" value="1,0"><span>% du prix</span></div><small>Un repère courant est de 1 % du prix par année.</small></div><div class="field"><label for="clot">Frais de clôture</label><div class="unit pre"><span>$</span><input id="clot" inputmode="decimal" autocomplete="off" value="6000"></div><small>Voir la calculatrice de frais de clôture.</small></div><h2 class="full" style="font-size:1.05rem;margin-top:8px">Location</h2><div class="field"><label for="loyer">Loyer mensuel actuel</label><div class="unit pre"><span>$</span><input id="loyer" inputmode="decimal" autocomplete="off" value="1700"></div></div><div class="field"><label for="hl">Hausse annuelle du loyer</label><div class="unit"><input id="hl" inputmode="decimal" autocomplete="off" value="2,5"><span>%</span></div></div><h2 class="full" style="font-size:1.05rem;margin-top:8px">Hypothèses</h2><div class="field"><label for="app">Hausse annuelle de la valeur</label><div class="unit"><input id="app" inputmode="decimal" autocomplete="off" value="3,0"><span>%</span></div></div><div class="field"><label for="hc">Hausse annuelle des taxes et de l'entretien</label><div class="unit"><input id="hc" inputmode="decimal" autocomplete="off" value="2,0"><span>%</span></div></div><div class="field"><label for="inv">Rendement annuel du placement</label><div class="unit"><input id="inv" inputmode="decimal" autocomplete="off" value="4,0"><span>%</span></div><small>Appliqué au locataire qui place la différence.</small></div><div class="field"><label for="vente">Frais de vente</label><div class="unit"><input id="vente" inputmode="decimal" autocomplete="off" value="5,0"><span>%</span></div><small>Courtier, notaire et autres, estimation modifiable.</small></div><div class="field"><label for="hor">Horizon</label><select id="hor"><option value="3">3 ans</option><option value="5">5 ans</option><option value="7" selected>7 ans</option><option value="10">10 ans</option><option value="15">15 ans</option><option value="20">20 ans</option></select></div><p class="err full" id="err" role="alert"></p></form>
+  <form class="form" onsubmit="return false" novalidate aria-label="Paramètres du calcul"><h2 class="full" style="font-size:1.05rem">Achat</h2><div class="field"><label for="prix">Prix de la propriété</label><div class="unit pre"><span>$</span><input id="prix" inputmode="decimal" autocomplete="off" value="400000"></div></div><div class="field"><label for="mise">Mise de fonds</label><div class="unit pre"><span>$</span><input id="mise" inputmode="decimal" autocomplete="off" value="40000"></div></div><div class="field"><label for="taux">Taux d'intérêt</label><div class="unit"><input id="taux" inputmode="decimal" autocomplete="off" value="5,00"><span>%</span></div></div><div class="field"><label for="amorty">Amortissement</label><div class="duo"><div class="unit"><input id="amorty" inputmode="numeric" autocomplete="off" aria-label="Amortissement, années" value="25"><span>ans</span></div><div class="unit"><input id="amortm" inputmode="numeric" autocomplete="off" aria-label="Amortissement, mois" value="0"><span>mois</span></div></div></div><div class="field"><label for="taxes">Taxes foncières annuelles</label><div class="unit pre"><span>$</span><input id="taxes" inputmode="decimal" autocomplete="off" value="3200"></div></div><div class="field"><label for="ass">Assurance habitation annuelle</label><div class="unit pre"><span>$</span><input id="ass" inputmode="decimal" autocomplete="off" value="1200"></div></div><div class="field"><label for="ent">Entretien annuel</label><div class="unit"><input id="ent" inputmode="decimal" autocomplete="off" value="1,0"><span>% du prix</span></div><small>Un repère courant est de 1 % du prix par année.</small></div><div class="field"><label for="clot">Frais de clôture</label><div class="unit pre"><span>$</span><input id="clot" inputmode="decimal" autocomplete="off" value="6000"></div><small>Voir la calculatrice de frais de clôture.</small></div><h2 class="full" style="font-size:1.05rem;margin-top:8px">Location</h2><div class="field"><label for="loyer">Loyer mensuel actuel</label><div class="unit pre"><span>$</span><input id="loyer" inputmode="decimal" autocomplete="off" value="1700"></div></div><div class="field"><label for="hl">Hausse annuelle du loyer</label><div class="unit"><input id="hl" inputmode="decimal" autocomplete="off" value="2,5"><span>%</span></div></div><h2 class="full" style="font-size:1.05rem;margin-top:8px">Hypothèses</h2><div class="field"><label for="app">Hausse annuelle de la valeur</label><div class="unit"><input id="app" inputmode="decimal" autocomplete="off" value="3,0"><span>%</span></div></div><div class="field"><label for="hc">Hausse annuelle des taxes et de l'entretien</label><div class="unit"><input id="hc" inputmode="decimal" autocomplete="off" value="2,0"><span>%</span></div></div><div class="field"><label for="inv">Rendement annuel du placement</label><div class="unit"><input id="inv" inputmode="decimal" autocomplete="off" value="4,0"><span>%</span></div><small>Appliqué au locataire qui place la différence.</small></div><div class="field"><label for="vente">Frais de vente</label><div class="unit"><input id="vente" inputmode="decimal" autocomplete="off" value="5,0"><span>%</span></div><small>Courtier, notaire et autres, estimation modifiable.</small></div><div class="field"><label for="hor">Horizon</label><select id="hor"><option value="3">3 ans</option><option value="5">5 ans</option><option value="7" selected>7 ans</option><option value="10">10 ans</option><option value="15">15 ans</option><option value="20">20 ans</option></select></div><p class="err full" id="err" role="alert"></p></form>
   <aside class="result" aria-live="polite"><div id="sortie"><span class="lab">Après <span id="r-h"></span>, l'avantage va à</span><div class="big" id="r-win">Acheter</div><p style="color:var(--on-pine-muted)" id="r-gap"></p>
   <dl style="margin-top:18px"><dt>Patrimoine de l'acheteur</dt><dd id="r-b"></dd><dt>Patrimoine du locataire</dt><dd id="r-r"></dd><dt>Coût mensuel du propriétaire, première année</dt><dd id="r-own"></dd><dt>Loyer mensuel, première année</dt><dd id="r-rent"></dd><dt>Année où l'achat devient avantageux</dt><dd id="r-be"></dd></dl>
   <p class="warn" id="warn" hidden></p></div>
@@ -239,14 +244,14 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
   <h2>Prêt à y réfléchir sérieusement ?</h2>
   <p>Je vous aide à chiffrer un achat réaliste avec votre situation, sans engagement.</p>
   <a class="tel" href="tel:+18196781087">819 678-1087</a>
-  <div class="row"><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a><a class="btn ghost" style="color:var(--on-pine);border-color:var(--on-pine)" href="../outils/">Mes autres calculatrices</a></div>
+  <div class="row"><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a><a class="btn ghost" style="color:var(--on-pine);border-color:var(--on-pine)" href="../outils/">Mes autres calculatrices</a></div><p class="rappel-hint">Vous préférez être rappelé ? <a href="../../#rappel">Demandez un rappel</a>.</p>
 </div></div></section>
 </main>
 <footer><div class="wrap">
   <div><strong>Pier-Marc Raymond</strong>Courtier hypothécaire<br>Multi-Prêts Hypothèques, Équipe Synergie</div>
-  <div><strong>Me joindre</strong>819 678-1087 (textos bienvenus)<br>pmraymond@multi-prets.ca<br>2100, rue King Ouest, bureau 40<br>Sherbrooke (Québec) J1J 2E8<br>(sur rendez-vous seulement)</div>
-  <div><strong>Outils</strong><a href="../outils/">Toutes mes calculatrices</a><br><a href="../taux/">Taux du jour</a><br><a href="../a-propos/">À propos</a><br><a href="../guides/">Guides</a><br><a href="../aides-premiers-acheteurs/">Aides pour premiers acheteurs</a><br><a href="../contact/">Contact</a><br><a href="../confidentialite/">Confidentialité</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/prequalification-hypothecaire/">Préqualification</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/demande-en-ligne/">Demande en ligne</a></div>
-  <div class="mp-logo foot"><img src="../img/multi-prets-equipe-synergie.png" alt="Multi-Prêts Hypothèques, Équipe Synergie" width="720" height="110" loading="lazy"></div><div class="legal">Pier-Marc Raymond est courtier hypothécaire pour Multi-Prêts Hypothèques. Le courtage hypothécaire est encadré par l'Autorité des marchés financiers. Certificat AMF no 271058. Les taux, montants et estimations affichés sur ce site, y compris ceux des calculatrices, sont fournis à titre indicatif et peuvent changer sans préavis. Ils ne constituent ni une offre de crédit, ni une préapprobation, ni un conseil financier, fiscal ou juridique, et toute demande est sujette à l'approbation du prêteur.</div>
+  <div><strong>Me joindre</strong>819 678-1087 (textos bienvenus)<br>pmraymond@multi-prets.ca<span class="fsep"></span>2100, rue King Ouest, bureau 40<br>Sherbrooke (Québec) J1J 2E8<br>(sur rendez-vous seulement)</div>
+  <div><strong>Sur ce site</strong><a href="../../">Accueil</a><br><a href="../outils/">Toutes mes calculatrices</a><br><a href="../taux/">Taux du jour</a><br><a href="../a-propos/">À propos</a><br><a href="../guides/">Guides</a><br><a href="../aides-premiers-acheteurs/">Aides pour premiers acheteurs</a><br><a href="../contact/">Contact</a><span class="fsep"></span><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/prequalification-hypothecaire/">Préqualification</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/demande-en-ligne/">Demande en ligne</a></div>
+  <div class="mp-logo foot"><img src="../img/multi-prets-equipe-synergie.png" alt="Multi-Prêts Hypothèques, Équipe Synergie" width="720" height="110" loading="lazy"></div><div class="legal">Pier-Marc Raymond est courtier hypothécaire pour Multi-Prêts Hypothèques. Multi-Prêts est un cabinet de courtage hypothécaire, pas un prêteur. Le courtage hypothécaire est encadré par l'Autorité des marchés financiers. Certificat AMF no 271058. Les taux, montants et estimations affichés sur ce site, y compris ceux des calculatrices, sont fournis à titre indicatif et peuvent changer sans préavis. Ils ne constituent ni une offre de crédit, ni une préapprobation, ni un conseil financier, fiscal ou juridique, et toute demande est sujette à l'approbation du prêteur. <a href="../confidentialite/">Politique de confidentialité</a>.</div>
 </div></footer>
 <script>(function(){
 var $=function(id){return document.getElementById(id)};
@@ -256,9 +261,14 @@ var money0=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximu
 function fm(x){return money0.format(Math.round(x))}
 function pct(x){return x.toFixed(1).replace('.',',')+' %'}
 function im(r){return Math.pow(1+r/200,1/6)-1}
-function pmt(P,r,years){var i=im(r),N=years*12;return i===0?P/N:P*i/(1-Math.pow(1+i,-N))}
-function balAfter(P,r,years,months){var i=im(r),p=pmt(P,r,years);return i===0?P-p*months:P*Math.pow(1+i,months)-p*(Math.pow(1+i,months)-1)/i}
-function onInput(ids,fn){ids.forEach(function(id){var e=$(id);e.addEventListener('input',fn);e.addEventListener('change',fn)})}
+function pmt(P,r,years){var i=im(r),N=Math.round(years*12);return i===0?P/N:P*i/(1-Math.pow(1+i,-N))}
+function balAfter(P,r,years,months){months=Math.min(months,Math.round(years*12));var i=im(r),p=pmt(P,r,years);var b=i===0?P-p*months:P*Math.pow(1+i,months)-p*(Math.pow(1+i,months)-1)/i;return b<0.5?0:b}
+var AMX={amort:30,amort1:30,rest:40};
+function amY(id){var y=num($(id+'y').value),m=num($(id+'m').value);if(isNaN(y))y=0;if(isNaN(m))m=0;if(y<0||m<0||m>11||y!==Math.floor(y)||m!==Math.floor(m))return NaN;var t=y*12+m;if(t<1||t>AMX[id]*12)return NaN;return t/12}
+function fy(t){var n=Math.round(t*12),y=Math.floor(n/12),m=n%12,s='';if(y>0)s=y+' an'+(y>1?'s':'');if(m>0)s+=(s?' et ':'')+m+' mois';return s||'0 mois'}
+function onInput(ids,fn){var am=[],all=[];ids.forEach(function(id){if(AMX[id]){am.push(id);all.push(id+'y',id+'m')}else all.push(id)});
+var run=function(){for(var k=0;k<am.length;k++){if(isNaN(amY(am[k]))){var e=$('err'),o=$('sortie');if(e)e.textContent='Entrez des années et des mois valides pour l\'amortissement, entre 1 mois et '+AMX[am[k]]+' ans.';if(o)o.hidden=true;return}}fn()};
+all.forEach(function(id){var e=$(id);e.addEventListener('input',run);e.addEventListener('change',run)})}
 function minDown(p){return p<=500000?0.05*p:(p<1500000?25000+0.10*(p-500000):0.20*p)}
 function premium(price,down,amort){var d=down/price;if(d>=0.20)return 0;var ltv=1-d;var r=ltv<=0.85?0.028:(ltv<=0.90?0.031:0.04);if(amort>25)r+=0.002;return (price-down)*r}
 function welcome(base,muni,yr){
@@ -286,18 +296,18 @@ function sim(o){
   var mi=Math.pow(1+o.inv/100,1/12)-1,P=o.mise+o.clot,res=[];
   for(var m=0;m<360;m++){
     var y=Math.floor(m/12);
-    var own=(m<o.amort*12?pm:0)+(o.taxes/12+o.ent/100*o.prix/12+o.ass/12)*Math.pow(1+o.hc/100,y);
+    var own=(m<Math.round(o.amort*12)?pm:0)+(o.taxes/12+o.ent/100*o.prix/12+o.ass/12)*Math.pow(1+o.hc/100,y);
     var rent=o.loyer*Math.pow(1+o.hl/100,y);
     P=P*(1+mi)+(own-rent);
     if((m+1)%12===0){
-      var yr=(m+1)/12,val=o.prix*Math.pow(1+o.app/100,yr),bal=Math.max(0,balAfter(loan,o.taux,o.amort,Math.min(m+1,o.amort*12)));
+      var yr=(m+1)/12,val=o.prix*Math.pow(1+o.app/100,yr),bal=Math.max(0,balAfter(loan,o.taux,o.amort,Math.min(m+1,Math.round(o.amort*12))));
       res.push({y:yr,buyer:val*(1-o.vente/100)-bal,renter:P});
     }
   }
   return {res:res,pm:pm,own0:pm+o.taxes/12+o.ent/100*o.prix/12+o.ass/12};
 }
 function update(){
-  var o={prix:num($('prix').value),mise:num($('mise').value),taux:num($('taux').value),amort:parseInt($('amort').value,10),taxes:num($('taxes').value),ass:num($('ass').value),ent:num($('ent').value),clot:num($('clot').value)||0,loyer:num($('loyer').value),hl:num($('hl').value),app:num($('app').value),hc:num($('hc').value),inv:num($('inv').value),vente:num($('vente').value)};
+  var o={prix:num($('prix').value),mise:num($('mise').value),taux:num($('taux').value),amort:amY('amort'),taxes:num($('taxes').value),ass:num($('ass').value),ent:num($('ent').value),clot:num($('clot').value)||0,loyer:num($('loyer').value),hl:num($('hl').value),app:num($('app').value),hc:num($('hc').value),inv:num($('inv').value),vente:num($('vente').value)};
   var H=parseInt($('hor').value,10),err=$('err'),out=$('sortie'),warn=$('warn');
   var bad=['prix','mise','taux','taxes','ass','ent','loyer','hl','app','hc','inv','vente'].some(function(k){return isNaN(o[k])});
   if(bad||o.prix<=0||o.mise<0||o.mise>=o.prix||o.taux<0||o.taux>25||o.loyer<0){err.textContent='Entrez des valeurs valides.';out.hidden=true;return}
@@ -320,4 +330,6 @@ window.__t={sim:sim};
 update();
 })();</script>
 <nav class="stickycta" aria-label="Actions rapides"><a class="btn ghost" href="tel:+18196781087">Appeler</a><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Rendez-vous</a></nav>
+<script>(function(){var b=document.querySelector('.burger'),p=document.getElementById('mpanel');if(b&&p){function c(){p.classList.remove('open');b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});p.addEventListener('click',function(e){if(e.target.tagName==='A')c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()});document.addEventListener('click',function(e){if(!p.contains(e.target))c()})}})();</script>
+<script>(function(){var u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)){document.querySelectorAll('a.addr').forEach(function(a){a.href='https://maps.apple.com/?q=2100+rue+King+Ouest+Sherbrooke+QC+J1J+2E8'})}})();</script>
 </body></html>
