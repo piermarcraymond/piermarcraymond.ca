@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculatrice de refinancement hypothécaire | Pier-Marc Raymond</title>
+<meta name="description" content="Comparez votre paiement actuel et votre paiement après refinancement, avec la pénalité, les frais, le montant additionnel et la limite de 80 % de la valeur.">
+<link rel="canonical" href="https://piermarcraymond.ca/refinancement/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Calculatrice de refinancement hypothécaire | Pier-Marc Raymond">
+<meta property="og:description" content="Comparez votre paiement actuel et votre paiement après refinancement, avec la pénalité, les frais, le montant additionnel et la limite de 80 % de la valeur.">
+<meta property="og:url" content="https://piermarcraymond.ca/refinancement/">
+<meta property="og:image" content="https://piermarcraymond.ca/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230F3B42%22/%3E%3Ctext x=%2232%22 y=%2243%22 text-anchor=%22middle%22 font-family=%22Arial%2CHelvetica%2Csans-serif%22 font-weight=%22800%22 font-size=%2230%22 fill=%22%23EAF3F0%22%3EPM%3C/text%3E%3Crect x=%2214%22 y=%2250%22 width=%2236%22 height=%224%22 rx=%222%22 fill=%22%23C98A1B%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F3B42">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque.woff2) format("woff2")}@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/figtree.woff2) format("woff2")}</style>
+<style>
+/* Mise en page : une colonne large, héros en deux volets (promesse à gauche, fiche du courtier à droite), puis des bandes pleine largeur qui alternent fond clair et fond sapin. */
+:root{
+  --bg:#F2F6F4; --surface:#FFFFFF; --ink:#12303A; --muted:#4F6870; --line:#D3DEDA;
+  --pine:#0F3B42; --on-pine:#EAF3F0; --on-pine-muted:#A9C4C0;
+  --lake:#17706B; --on-lake:#FFFFFF; --gold:#C98A1B; --gold-soft:#FBF1DC; --todo:#9A5B00;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1120px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1F24; --surface:#132C32; --ink:#E8F1EE; --muted:#9DB5B2; --line:#27444A;
+  --pine:#081619; --on-pine:#E8F1EE; --on-pine-muted:#93ADAA;
+  --lake:#3FB5AC; --on-lake:#06211F; --gold:#E3AE4E; --gold-soft:#2E2A1A; --todo:#E3AE4E;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1F24; --surface:#132C32; --ink:#E8F1EE; --muted:#9DB5B2; --line:#27444A;
+  --pine:#081619; --on-pine:#E8F1EE; --on-pine-muted:#93ADAA;
+  --lake:#3FB5AC; --on-lake:#06211F; --gold:#E3AE4E; --gold-soft:#2E2A1A; --todo:#E3AE4E;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:20px}
+.band{padding-block:clamp(48px,7vw,88px)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:58ch}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lake)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid var(--lake);background:var(--lake);color:var(--on-lake)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.draft{background:var(--gold-soft);color:var(--ink);font-size:.92rem;padding-block:10px;border-bottom:1px solid var(--line)}
+.draft b{color:var(--todo)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand strong{font-family:var(--display);font-size:1.2rem;font-weight:800}
+.brand span{font-size:.8rem;color:var(--muted)}
+nav.menu{display:flex;gap:16px;flex-wrap:nowrap;font-weight:600;font-size:.9rem;white-space:nowrap}
+nav.menu a{text-decoration:none}
+nav.menu a:hover{color:var(--lake)}
+header.top .btn{padding:9px 18px;font-size:.92rem}
+.hero-rappel{margin:14px 0 0;font-size:.98rem;color:var(--muted)}.hero-rappel a{font-weight:700;color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero>*{min-width:0}
+.hero h1 em{font-style:normal;color:var(--lake)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:2/3;max-width:100%;border-radius:16px;object-fit:cover;object-position:50% 0;background:var(--line)}
+.office{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:var(--line)}
+.todo{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--todo)}
+.contact{display:flex;flex-direction:column;gap:6px;font-size:.98rem}
+.contact .tel{font-family:var(--display);font-weight:700;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.contact span{color:var(--muted)}
+.contact a{text-decoration:none}
+.contact a:hover{text-decoration:underline}
+
+.pine{background:var(--pine);color:var(--on-pine)}
+.pine .eyebrow{color:#E3B454}
+.pine .lead,.pine .sub{color:var(--on-pine-muted)}
+.lenders{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding-block:8px}.lenders-t{font-size:1.15rem;margin:0}.lenders-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center}.lenders-l li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.95rem}.lenders-n{margin:0;color:var(--muted);font-size:.95rem;max-width:60ch}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.trust>div{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--gold);padding-top:14px;min-width:0}
+.trust strong{font-family:var(--display);font-size:1.3rem}
+.trust p{color:var(--on-pine-muted);font-size:.98rem}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cmp th,.cmp td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{font-family:var(--display);font-size:1rem}
+.cmp tbody th{font-weight:700;width:24%}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp-wrap{overflow-x:auto;max-width:100%}
+@media (max-width:620px){.cmp th,.cmp td{padding:12px;font-size:.92rem}}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.door{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.door ul{margin:0;padding-left:18px;color:var(--muted);font-size:.97rem;display:flex;flex-direction:column;gap:4px}
+.door a{margin-top:auto;font-weight:700;color:var(--lake)}
+.door a.more{margin-top:4px;font-weight:600;color:var(--muted);text-decoration:underline}
+.door a.more+a{margin-top:0}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;display:flex;flex-direction:column;gap:8px;min-width:0}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:2.6rem;color:var(--gold);line-height:1}
+.steps{padding:0;margin:0}
+
+.rates{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rate{background:var(--surface);padding:22px 14px;text-align:center;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rate b{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;font-variant-numeric:tabular-nums;color:var(--lake)}
+.rate span{font-size:.88rem;color:var(--muted)}
+.fine{font-size:.85rem;color:var(--muted);max-width:80ch}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{border:2px dashed var(--todo);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.quote p{color:var(--muted);font-size:.98rem}
+
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.place{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;min-width:0}
+.place b{font-family:var(--display);font-size:1.25rem}
+.place span{color:var(--muted);font-size:.97rem}
+.place em{font-style:normal;font-weight:700;color:var(--lake);margin-top:auto}
+.place:hover{border-color:var(--lake)}
+details{border-bottom:1px solid var(--line);padding-block:16px}
+details summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.12rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::after{content:"+";color:var(--lake);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,5vw,64px);align-items:start}
+.two>*{min-width:0}
+
+footer{background:var(--pine);color:var(--on-pine-muted);font-size:.9rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-block:44px}
+footer strong{color:var(--on-pine);font-family:var(--display);font-size:1.1rem;display:block;margin-bottom:6px}
+footer a{color:var(--on-pine)}
+footer .legal{grid-column:1/-1;border-top:1px solid var(--on-pine-muted);padding-top:16px;font-size:.82rem}
+
+@media (max-width:1100px){nav.menu{display:none}}
+.stickycta{display:none}
+@media (max-width:700px){.stickycta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px));background:var(--surface);border-top:1px solid var(--line)}.stickycta .btn{flex:1;text-align:center;justify-content:center;padding:11px 12px;white-space:nowrap}body{padding-bottom:72px}}
+@media (max-width:520px){header.top .btn{padding:8px 14px;font-size:.85rem;white-space:nowrap}.brand span{display:none}header.top .wrap{flex-wrap:nowrap}}
+@media (max-width:860px){
+  .hero,.two,.trust,.doors,.steps,.quotes,.places,footer .wrap{grid-template-columns:1fr}
+  .rates{grid-template-columns:repeat(2,1fr)}
+  .rate:last-child{grid-column:1/-1}
+  nav.menu{display:none}
+  .card{max-width:380px}
+}
+
+.crumbs{font-size:.9rem;color:var(--muted);padding-top:18px}
+.crumbs a{text-decoration:none;color:var(--lake);font-weight:600}
+.pagehead{padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,48px)}
+.pagehead h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+.prose{display:flex;flex-direction:column;gap:16px;max-width:68ch}
+.prose h2{margin-top:10px}
+.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;max-width:68ch}
+.checks li{padding-left:26px;position:relative;color:var(--muted)}
+.checks li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.checks b{color:var(--ink)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
+.cta{background:var(--pine);color:var(--on-pine);border-radius:22px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px}
+.cta p{color:var(--on-pine-muted);max-width:56ch}
+.cta .tel{font-family:var(--display);font-weight:700;font-size:1.5rem;text-decoration:none}
+.others{display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:600}
+.others a{color:var(--lake)}
+
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,48px);align-items:start}
+.calc>*{min-width:0}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-weight:700;font-size:.92rem}
+.field small{color:var(--muted);font-size:.82rem}
+.field input,.field select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;min-width:0}
+.field input:focus,.field select:focus{border-color:var(--lake);outline:none}
+.unit{position:relative}
+.unit input{padding-right:42px}
+.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.unit.pre input{padding-left:34px;padding-right:14px}
+.unit.pre span{left:14px;right:auto}
+.result{background:var(--pine);color:var(--on-pine);border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;position:sticky;top:90px}
+.result .big{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.result .lab{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E3B454}
+.result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:.98rem;color:var(--on-pine-muted)}
+.result dd{margin:0;text-align:right;color:var(--on-pine);font-variant-numeric:tabular-nums;font-weight:600}
+.result .warn{background:rgba(201,138,27,.18);border-radius:12px;padding:10px 14px;font-size:.92rem;color:var(--on-pine)}
+.result .warn[hidden]{display:none}
+.row3{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:12px}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.row3>.field:first-child{grid-column:1/-1}}
+.err{color:var(--todo);font-weight:600;min-height:1.4em}
+ul.chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.chk label{display:flex;gap:12px;align-items:flex-start;font-weight:500;cursor:pointer;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px}
+ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--lake)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#E3B454;transition:width .2s}
+@media (max-width:860px){.calc{grid-template-columns:1fr}.result{position:static}.form{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "name": "Pier-Marc Raymond, courtier hypothécaire", "url": "https://piermarcraymond.ca/", "image": "https://piermarcraymond.ca/img/portrait.jpg", "telephone": "+1-819-678-1087", "email": "pmraymond@multi-prets.ca", "address": {"@type": "PostalAddress", "streetAddress": "2100, rue King Ouest, bureau 40", "addressLocality": "Sherbrooke", "addressRegion": "QC", "postalCode": "J1J 2E8", "addressCountry": "CA"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Québec"}, {"@type": "City", "name": "Sherbrooke"}, {"@type": "City", "name": "Cookshire-Eaton"}, {"@type": "City", "name": "East Angus"}], "parentOrganization": {"@type": "Organization", "name": "Multi-Prêts Hypothèques"}, "inLanguage": "fr-CA"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculatrice de refinancement", "url": "https://piermarcraymond.ca/refinancement/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "fr-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "author": {"@type": "Person", "name": "Pier-Marc Raymond"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://piermarcraymond.ca/"}, {"@type": "ListItem", "position": 2, "name": "Calculatrice de refinancement hypothécaire", "item": "https://piermarcraymond.ca/refinancement/"}]}</script>
+
+<style>.hdr-tel{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;margin-left:auto;margin-right:12px}@media (max-width:620px){.hdr-tel{display:none}}</style><style>.mp-logo{grid-column:1/-1;background:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%}.mp-logo img{display:block;height:34px;width:auto;max-width:100%}.card .mp-logo{margin-top:14px;padding:10px 14px;background:#fff;align-self:flex-start}.card .mp-logo img{height:34px}</style></head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../" style="text-decoration:none"><strong>Pier-Marc Raymond</strong><span>Courtier hypothécaire, Multi-Prêts Hypothèques</span></a>
+  <a class="hdr-tel" href="tel:+18196781087">819 678-1087</a><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a>
+</div></header>
+<main>
+<div class="wrap crumbs"><a href="../../">Accueil</a> / <a href="../outils/">Outils</a> / Refinancement</div>
+<section class="pagehead"><div class="wrap stack">
+  <span class="eyebrow">Outil gratuit</span>
+  <h1>Calculatrice de refinancement</h1>
+  <p class="lead">Comparez votre paiement actuel avec celui d'un refinancement, en comptant la pénalité, les frais et un éventuel montant additionnel.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap calc">
+  <form class="form" onsubmit="return false" novalidate aria-label="Paramètres du calcul"><div class="field full"><label for="val">Valeur de la propriété</label><div class="unit pre"><span>$</span><input id="val" inputmode="decimal" autocomplete="off" value="450000"></div></div><div class="field"><label for="solde">Solde hypothécaire actuel</label><div class="unit pre"><span>$</span><input id="solde" inputmode="decimal" autocomplete="off" value="280000"></div></div><div class="field"><label for="r0">Taux actuel</label><div class="unit"><input id="r0" inputmode="decimal" autocomplete="off" value="4,10"><span>%</span></div></div><div class="field"><label for="rest">Amortissement restant (années)</label><div class="unit"><input id="rest" inputmode="decimal" autocomplete="off" value="20"><span>ans</span></div></div><div class="field"><label for="cash">Montant additionnel désiré</label><div class="unit pre"><span>$</span><input id="cash" inputmode="decimal" autocomplete="off" value="30000"></div><small>Pour rénover, par exemple. Mettez 0 pour un simple changement de taux.</small></div><div class="field"><label for="penal">Pénalité estimée</label><div class="unit pre"><span>$</span><input id="penal" inputmode="decimal" autocomplete="off" value="3500"></div><small>Demandez le montant exact à votre prêteur.</small></div><div class="field"><label for="frais">Frais de refinancement</label><div class="unit pre"><span>$</span><input id="frais" inputmode="decimal" autocomplete="off" value="1500"></div><small>Notaire et évaluation. Estimation modifiable.</small></div><div class="field"><label for="r1">Nouveau taux</label><div class="unit"><input id="r1" inputmode="decimal" autocomplete="off" value="4,79"><span>%</span></div></div><div class="field"><label for="amort1">Nouvel amortissement</label><select id="amort1"><option value="15">15 ans</option><option value="20">20 ans</option><option value="25" selected>25 ans</option><option value="30">30 ans</option></select></div><p class="small full" id="hint" style="color:var(--muted);font-size:.9rem"></p><p class="err full" id="err" role="alert"></p></form>
+  <aside class="result" aria-live="polite"><div id="sortie"><span class="lab">Nouveau paiement estimé</span><div class="big" id="r-new">0 $</div><p style="color:var(--on-pine-muted)">par mois</p>
+  <dl style="margin-top:18px"><dt>Paiement actuel</dt><dd id="r-cur"></dd><dt>Différence mensuelle</dt><dd id="r-diff"></dd><dt>Nouveau prêt</dt><dd id="r-loan"></dd><dt>Pénalité et frais à payer</dt><dd id="r-up"></dd><dt>Prêt par rapport à la valeur</dt><dd id="r-ltv"></dd><dt>Temps pour récupérer les coûts</dt><dd id="r-be"></dd></dl>
+  <p class="warn" id="warn" hidden></p></div>
+    <div class="row"><a class="btn" href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/prequalification-hypothecaire/">Me préqualifier en 5 minutes</a></div>
+    <a class="btn ghost" style="color:var(--on-pine);border-color:var(--on-pine)" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a>
+  </aside>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="stack"><span class="eyebrow">À savoir</span><h2>Comment lire ce résultat</h2></div>
+  <div class="prose"><p>La pénalité et les frais sont ajoutés au nouveau prêt dans ce calcul. Avec un taux variable, la pénalité est généralement de trois mois d'intérêt. Avec un taux fixe, elle peut être beaucoup plus élevée, parce qu'elle tient compte de l'écart de taux. Le montant exact vient de votre prêteur.</p><p>Un refinancement ne peut pas dépasser 80 % de la valeur de la propriété. Si votre prêt dépasse cette limite, le calcul vous l'indique.</p><p>Un paiement plus bas ne veut pas toujours dire moins cher. Avec un amortissement plus long ou un montant additionnel, vous payez plus d'intérêts au total. Le temps de récupération n'est calculé que lorsqu'il n'y a pas de montant additionnel.</p><p>C'est une estimation à titre indicatif. Elle ne constitue ni un conseil financier, ni une offre, ni un engagement de financement, et les conditions de votre prêteur prévalent.</p></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="cta">
+  <h2>Et si on regardait votre dossier ?</h2>
+  <p>Je compare les offres de plus de 30 prêteurs et je vous dis clairement si le refinancement vaut la peine.</p>
+  <a class="tel" href="tel:+18196781087">819 678-1087</a>
+  <div class="row"><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a><a class="btn ghost" style="color:var(--on-pine);border-color:var(--on-pine)" href="../outils/">Mes autres calculatrices</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Pier-Marc Raymond</strong>Courtier hypothécaire<br>Multi-Prêts Hypothèques, Équipe Synergie</div>
+  <div><strong>Me joindre</strong>819 678-1087 (textos bienvenus)<br>pmraymond@multi-prets.ca<br>2100, rue King Ouest, bureau 40<br>Sherbrooke (Québec) J1J 2E8<br>(sur rendez-vous seulement)</div>
+  <div><strong>Outils</strong><a href="../outils/">Toutes mes calculatrices</a><br><a href="../taux/">Taux du jour</a><br><a href="../a-propos/">À propos</a><br><a href="../guides/">Guides</a><br><a href="../aides-premiers-acheteurs/">Aides pour premiers acheteurs</a><br><a href="../contact/">Contact</a><br><a href="../confidentialite/">Confidentialité</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/prequalification-hypothecaire/">Préqualification</a><br><a href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/demande-en-ligne/">Demande en ligne</a></div>
+  <div class="mp-logo foot"><img src="../img/multi-prets-equipe-synergie.png" alt="Multi-Prêts Hypothèques, Équipe Synergie" width="720" height="110" loading="lazy"></div><div class="legal">Pier-Marc Raymond est courtier hypothécaire pour Multi-Prêts Hypothèques. Le courtage hypothécaire est encadré par l'Autorité des marchés financiers. Certificat AMF no 271058. Les taux, montants et estimations affichés sur ce site, y compris ceux des calculatrices, sont fournis à titre indicatif et peuvent changer sans préavis. Ils ne constituent ni une offre de crédit, ni une préapprobation, ni un conseil financier, fiscal ou juridique, et toute demande est sujette à l'approbation du prêteur.</div>
+</div></footer>
+<script>(function(){
+var $=function(id){return document.getElementById(id)};
+function num(v){v=String(v==null?'':v).replace(/\s/g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?NaN:n}
+var money=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
+var money0=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+function fm(x){return money0.format(Math.round(x))}
+function pct(x){return x.toFixed(1).replace('.',',')+' %'}
+function im(r){return Math.pow(1+r/200,1/6)-1}
+function pmt(P,r,years){var i=im(r),N=years*12;return i===0?P/N:P*i/(1-Math.pow(1+i,-N))}
+function balAfter(P,r,years,months){var i=im(r),p=pmt(P,r,years);return i===0?P-p*months:P*Math.pow(1+i,months)-p*(Math.pow(1+i,months)-1)/i}
+function onInput(ids,fn){ids.forEach(function(id){var e=$(id);e.addEventListener('input',fn);e.addEventListener('change',fn)})}
+function minDown(p){return p<=500000?0.05*p:(p<1500000?25000+0.10*(p-500000):0.20*p)}
+function premium(price,down,amort){var d=down/price;if(d>=0.20)return 0;var ltv=1-d;var r=ltv<=0.85?0.028:(ltv<=0.90?0.031:0.04);if(amort>25)r+=0.002;return (price-down)*r}
+function welcome(base,muni,yr){
+  var t1=yr>=2027?64400:62900,t2=yr>=2027?322600:315000,tx=0;
+  tx+=Math.min(base,t1)*0.005;
+  if(base>t1)tx+=(Math.min(base,t2)-t1)*0.01;
+  if(base>t2)tx+=(Math.min(base,500000)-t2)*0.015;
+  if(base>500000){
+    var T3=[[Infinity,0.03]];
+    var G={sherbrooke:T3,coaticook:T3,gatineau:T3,granby:T3,drummondville:T3,victoriaville:T3,troisrivieres:T3,levis:T3,laval:T3,
+      longueuil:[[630100,0.015],[Infinity,0.03]],
+      montreal:[[552300,0.015],[1104700,0.02],[2136500,0.025],[3113000,0.035],[Infinity,0.04]],
+      cookshire:[[750000,0.02],[1000000,0.025],[Infinity,0.03]],
+      magog:[[750000,0.015],[1000000,0.025],[Infinity,0.03]],
+      quebec:[[750000,0.025],[Infinity,0.03]],
+      saguenay:[[1000000,0.025],[Infinity,0.03]]};
+    var g=G[muni]||[[Infinity,0.015]],lo=500000;
+    for(var k=0;k<g.length&&base>lo;k++){tx+=(Math.min(base,g[k][0])-lo)*g[k][1];lo=g[k][0]}
+  }
+  return tx;
+}
+
+function update(){
+  var val=num($('val').value),b=num($('solde').value),r0=num($('r0').value),rest=num($('rest').value),cash=num($('cash').value)||0,pen=num($('penal').value)||0,fr=num($('frais').value)||0,r1=num($('r1').value),a1=parseInt($('amort1').value,10);
+  var err=$('err'),out=$('sortie'),warn=$('warn');
+  if(!isNaN(b)&&!isNaN(r0))$('hint').textContent='Repère, trois mois d\'intérêt sur votre solde représentent environ '+fm(b*r0/100/12*3)+'.';
+  if([val,b,r0,rest,r1].some(isNaN)||val<=0||b<=0||rest<=0||rest>40||r0<0||r1<0||r0>25||r1>25){err.textContent='Entrez des valeurs valides.';out.hidden=true;return}
+  err.textContent='';out.hidden=false;
+  var loan=b+cash+pen+fr,cur=pmt(b,r0,rest),nw=pmt(loan,r1,a1),diff=cur-nw,ltv=loan/val*100,up=pen+fr;
+  $('r-new').textContent=money.format(nw);$('r-cur').textContent=money.format(cur);
+  $('r-diff').textContent=(diff>=0?'-':'+')+money.format(Math.abs(diff))+' par mois';
+  $('r-loan').textContent=fm(loan);$('r-up').textContent=fm(up);$('r-ltv').textContent=pct(ltv);
+  var be='Sans objet';
+  if(cash===0&&diff>0)be=Math.ceil(up/diff)+' mois';else if(cash===0&&diff<=0)be='Aucune économie';
+  $('r-be').textContent=be;
+  var msgs=[];if(ltv>80)msgs.push('Le prêt dépasse 80 % de la valeur, ce qui dépasse la limite pour un refinancement. Le maximum serait de '+fm(val*0.8)+'.');
+  warn.hidden=msgs.length===0;warn.textContent=msgs.join(' ');
+}
+onInput(['val','solde','r0','rest','cash','penal','frais','r1','amort1'],update);
+window.__t={pmt:pmt};
+update();
+})();</script>
+<nav class="stickycta" aria-label="Actions rapides"><a class="btn ghost" href="tel:+18196781087">Appeler</a><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Rendez-vous</a></nav>
+</body></html>
