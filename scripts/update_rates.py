@@ -37,7 +37,7 @@ def parse(html):
     return rates
 
 def fr(x):
-    return f"{x:.2f}".replace(".", ",") + " %"
+    return f"{x:.2f}".replace(".", ",") + "\u00a0%"
 
 def main():
     ap = argparse.ArgumentParser()
@@ -54,14 +54,14 @@ def main():
     if os.path.exists(extra):
         targets.append(extra)
     page = open(a.target, encoding="utf-8").read()
-    old = [float(x.replace(",", ".")) for x in re.findall(r'<div class="rate"><b>(\d,\d{2}) %</b>', page)]
+    old = [float(x.replace(",", ".")) for x in re.findall(r'<div class="rate"><b>(\d,\d{2})[\s\u00a0]%</b>', page)]
     if len(old) == 5 and any(abs(n - o) > MAX_ECART for n, o in zip(rates, old)):
         print(f"ECHEC, écart suspect (avant {old}, maintenant {rates}), vérification humaine requise"); sys.exit(1)
 
     today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
     grid = "<!--RATES-START-->\n" + "\n".join(
         f'    <div class="rate"><b>{fr(r)}</b><span>{l}</span></div>' for r, l in zip(rates, LABELS)) + "\n  <!--RATES-END-->"
-    date_txt = f"{today.day} {MOIS[today.month-1]} {today.year}"
+    date_txt = f"{today.day}\u00a0{MOIS[today.month-1]} {today.year}"
     changed = False
     for path in targets:
         src = open(path, encoding="utf-8").read()
@@ -95,7 +95,7 @@ def historique(log, page):
         d, _, ap = l.split(",")
         v = [f"{float(x):.2f}".replace(".", ",") for x in ap.split("|")]
         j, m = d[:10].split("-")[2], MOIS[int(d[5:7]) - 1]
-        rows += f"<tr><td>{int(j)} {m} {d[:4]}</td>" + "".join(f"<td>{x} %</td>" for x in v) + "</tr>\n"
+        rows += f"<tr><td>{int(j)}\u00a0{m} {d[:4]}</td>" + "".join(f"<td>{x}\u00a0%</td>" for x in v) + "</tr>\n"
     html = open(page, encoding="utf-8").read()
     bloc = "<!--HIST-START-->\n" + rows + "<!--HIST-END-->"
     html = re.sub(r"<!--HIST-START-->.*?<!--HIST-END-->", lambda m: bloc, html, flags=re.S)
