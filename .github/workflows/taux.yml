@@ -1,0 +1,29 @@
+name: Mise à jour des taux
+on:
+  schedule:
+    - cron: "15 13 * * *"   # 8 h 15 heure de l'Est (9 h 15 en heure d'été)
+    - cron: "15 17 * * *"   # 12 h 15 heure de l'Est (13 h 15 en heure d'été)
+    - cron: "45 22 * * *"   # 17 h 45 heure de l'Est (18 h 45 en heure d'été)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: taux
+  cancel-in-progress: false
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les taux officiels et mettre à jour index.html
+        run: python3 scripts/update_rates.py
+      - name: Publier si quelque chose a changé
+        run: |
+          if git diff --quiet; then echo "Rien à publier."; exit 0; fi
+          git config user.name "Mise à jour des taux"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          if [ -d taux ]; then git add taux; fi
+          if [ -d data ]; then git add data; fi
+          git commit -m "Mise à jour quotidienne des taux"
+          git push
