@@ -7,6 +7,9 @@ taux a bougé de plus de 1,5 point par rapport à l'affichage actuel.
 Utilisation : python3 scripts/update_rates.py [--source fichier.html] [--target index.html]
 """
 import re, sys, os, argparse, datetime, urllib.request
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("America/Toronto")  # heure du Québec, le serveur de GitHub est en UTC
 
 URL = "https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/options-hypothecaires/nos-taux/"
 LABELS = ["1 an fixe", "3 ans fixe", "5 ans fixe", "7 ans fixe", "5 ans variable"]
@@ -58,7 +61,7 @@ def main():
     if len(old) == 5 and any(abs(n - o) > MAX_ECART for n, o in zip(rates, old)):
         print(f"ECHEC, écart suspect (avant {old}, maintenant {rates}), vérification humaine requise"); sys.exit(1)
 
-    today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
+    today = datetime.date.fromisoformat(a.today) if a.today else datetime.datetime.now(TZ).date()
     grid = "<!--RATES-START-->\n" + "\n".join(
         f'    <div class="rate"><b>{fr(r)}</b><span>{l}</span></div>' for r, l in zip(rates, LABELS)) + "\n  <!--RATES-END-->"
     date_txt = f"{today.day}\u00a0{MOIS[today.month-1]} {today.year}"
@@ -89,13 +92,18 @@ def historique(log, page):
     """Réécrit le tableau des 12 derniers changements dans la page des taux."""
     if not (os.path.exists(log) and os.path.exists(page)):
         return
-    lignes = open(log, encoding="utf-8").read().strip().splitlines()[1:][-12:][::-1]
-    rows = ""
-    for l in lignes:
+    # Une seule ligne par jour (heure du Québec) : si les taux changent deux fois
+    # le même jour, seule la dernière valeur de la journée est affichée.
+    # Le journal CSV, lui, garde tous les changements.
+    jours = {}
+    for l in open(log, encoding="utf-8").read().strip().splitlines()[1:]:
         d, _, ap = l.split(",")
-        v = [f"{float(x):.2f}".replace(".", ",") for x in ap.split("|")]
-        j, m = d[:10].split("-")[2], MOIS[int(d[5:7]) - 1]
-        rows += f"<tr><td>{int(j)}\u00a0{m} {d[:4]}</td>" + "".join(f"<td>{x}\u00a0%</td>" for x in v) + "</tr>\n"
+        utc = datetime.datetime.strptime(d, "%Y-%m-%d %H:%M").replace(tzinfo=datetime.timezone.utc)
+        jours[utc.astimezone(TZ).date()] = ap
+    rows = ""
+    for jour in sorted(jours, reverse=True)[:12]:
+        v = [f"{float(x):.2f}".replace(".", ",") for x in jours[jour].split("|")]
+        rows += f"<tr><td>{jour.day}\u00a0{MOIS[jour.month - 1]} {jour.year}</td>" + "".join(f"<td>{x}\u00a0%</td>" for x in v) + "</tr>\n"
     html = open(page, encoding="utf-8").read()
     bloc = "<!--HIST-START-->\n" + rows + "<!--HIST-END-->"
     html = re.sub(r"<!--HIST-START-->.*?<!--HIST-END-->", lambda m: bloc, html, flags=re.S)
