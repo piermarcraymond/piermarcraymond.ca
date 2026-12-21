@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documents pour une demande d'hypothèque | Pier-Marc Raymond</title>
-<meta name="description" content="Une liste de documents à préparer pour une demande d'hypothèque, adaptée à votre profil, salarié ou travailleur autonome, et à votre projet.">
+<meta name="description" content="Une liste de documents à préparer pour une demande d'hypothèque, adaptée à votre profil, salarié, travailleur autonome ou retraité, et à votre projet.">
 <link rel="canonical" href="https://piermarcraymond.ca/liste-documents/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Documents pour une demande d'hypothèque | Pier-Marc Raymond">
-<meta property="og:description" content="Une liste de documents à préparer pour une demande d'hypothèque, adaptée à votre profil, salarié ou travailleur autonome, et à votre projet.">
+<meta property="og:description" content="Une liste de documents à préparer pour une demande d'hypothèque, adaptée à votre profil, salarié, travailleur autonome ou retraité, et à votre projet.">
 <meta property="og:site_name" content="Pier-Marc Raymond, courtier hypothécaire">
 <meta property="og:url" content="https://piermarcraymond.ca/liste-documents/">
 <meta property="og:image" content="https://piermarcraymond.ca/img/og.jpg">
@@ -186,7 +186,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--on-pine-muted);padding
 .calc>*{min-width:0}
 .form{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .form .full{grid-column:1/-1}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field[hidden]{display:none}.sit{border:0;margin:0;padding:0;display:grid;gap:4px}.sit legend{font-weight:600;padding:0;margin-bottom:6px}.sit label{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer;line-height:1.35;padding-top:2px}.sit input{width:20px;height:20px;flex:none;margin-top:2px}
 .field label{font-weight:700;font-size:.92rem}
 .field small{color:var(--muted);font-size:.82rem}
 .field input,.field select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;min-width:0}
@@ -320,7 +320,7 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
   <p class="lead">Choisissez votre situation, et la liste des documents à rassembler s'ajuste. Cochez au fur et à mesure pour voir où vous en êtes. Cette liste est un point de départ, et je vous envoie la liste précise selon votre dossier.</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap calc">
-  <form class="form" onsubmit="return false" novalidate aria-label="Paramètres du calcul"><div class="field"><label for="profil">Votre statut d'emploi</label><select id="profil"><option value="sal" selected>Salarié</option><option value="aut">Travailleur autonome</option></select></div><div class="field"><label for="projet">Votre projet</label><select id="projet"><option value="achat" selected>Achat d'une propriété</option><option value="invest">Achat d'un immeuble à revenus</option><option value="renou">Renouvellement</option><option value="refi">Refinancement ou consolidation</option></select></div><div class="full" id="misewrap"><div class="field full"><label for="misef">D'où vient votre mise de fonds ?</label><select id="misef"><option value="eco" selected>Mes économies</option><option value="reer">REER, avec le RAP</option><option value="celi">CELIAPP ou CELI</option><option value="don">Un don familial</option><option value="vente">La vente de ma propriété actuelle</option></select></div></div><div class="field"><label for="co">Avez-vous un co-emprunteur ?</label><select id="co"><option value="non" selected>Non</option><option value="oui">Oui</option></select></div><ul class="full chk" id="lst"></ul></form>
+  <form class="form" onsubmit="return false" novalidate aria-label="Paramètres du calcul"><div class="field"><label for="profil">Votre statut</label><select id="profil"><option value="sal" selected>Salarié</option><option value="aut">Travailleur autonome</option><option value="ret">Retraité</option></select></div><div class="field"><label for="projet">Votre projet</label><select id="projet"><option value="achat" selected>Achat d'une propriété</option><option value="reno">Achat avec rénovations</option><option value="invest">Achat d'un immeuble à revenus</option><option value="renou">Renouvellement</option><option value="refi">Refinancement ou consolidation</option></select></div><div class="full" id="misewrap"><div class="field full"><label for="misef">D'où vient votre mise de fonds ?</label><select id="misef"><option value="eco" selected>Mes économies</option><option value="reer">REER, avec le RAP</option><option value="celi">CELIAPP ou CELI</option><option value="don">Un don familial</option><option value="vente">La vente de ma propriété</option></select></div></div><div class="field"><label for="co">Avez-vous un co-emprunteur ?</label><select id="co"><option value="non" selected>Non</option><option value="oui">Oui</option></select></div><div class="field" id="cowrap" hidden><label for="profilco">Statut de votre co-emprunteur</label><select id="profilco"><option value="meme" selected>Le même que moi</option><option value="sal">Salarié</option><option value="aut">Travailleur autonome</option><option value="ret">Retraité</option></select></div><fieldset class="full sit"><legend>Cochez ce qui s'applique à vous ou à votre co-emprunteur</legend><label><input type="checkbox" id="x_prop"> <span>Je possède d'autres propriétés</span></label><label><input type="checkbox" id="x_loc"> <span>Je possède des logements locatifs</span></label><label><input type="checkbox" id="x_enf"> <span>J'ai des enfants de moins de 14 ans</span></label><label><input type="checkbox" id="x_sep"> <span>Je suis séparé ou divorcé avec une pension alimentaire</span></label><label><input type="checkbox" id="x_ae"> <span>J'ai reçu de l'assurance emploi</span></label><label><input type="checkbox" id="x_rp"> <span>Je reçois une rente d'un régime de retraite privé</span></label></fieldset><ul class="full chk" id="lst"></ul></form>
   <aside class="result" aria-live="polite"><div id="sortie"><span class="lab">Documents prêts</span><div class="big" id="r-n">0 sur 0</div><p style="color:var(--on-pine-muted)">cochez ce que vous avez déjà</p>
   <div class="bar"><i id="r-bar"></i></div>
   <dl style="margin-top:18px"><dt>Il en reste</dt><dd id="r-rest"></dd></dl></div>
@@ -388,31 +388,46 @@ function welcome(base,muni,yr){
   return tx;
 }
 
-var BASE=['Une pièce d\'identité avec photo, pour chaque emprunteur','Vos relevés bancaires des 90 derniers jours','La liste de vos dettes, avec les relevés récents de vos cartes, marges et prêts','Un chèque spécimen, pour les prélèvements de vos versements'];
+var BASE=['Deux pièces d\'identité valides avec photo, recto verso, pour chaque emprunteur','Un chèque spécimen, pour les prélèvements de vos versements'];
 var PROF={
- sal:['Une lettre d\'emploi récente, avec la date d\'embauche, le poste et le salaire brut','Vos talons de paie récents','Vos T4 et vos avis de cotisation des deux dernières années'],
- aut:['Vos déclarations de revenus fédérale et provinciale complètes des deux dernières années','Vos avis de cotisation des deux dernières années, sans solde dû à l\'impôt','Les états financiers de votre entreprise, si elle est incorporée','Votre relevé de compte de l\'impôt, si vous avez un solde ou une entente de paiement']
+ sal:['Une lettre d\'emploi de moins de 30 jours, signée par une personne ressource de l\'employeur avec ses coordonnées, qui indique la date d\'embauche, le poste occupé, le statut et les conditions salariales','Votre talon de paie récent, de moins de 30 jours','Vos T4 des deux dernières années'],
+ ret:['Vos T4A des deux dernières années','Les relevés des 90 derniers jours du compte où vos revenus de retraite sont déposés'],
+ aut:['Vos déclarations de revenus T1 générales, fédérale et provinciale, des deux dernières années','Vos avis de cotisation fédéral et provincial des deux dernières années, avec la preuve de paiement si un solde d\'impôt était dû']
 };
+var ACHAT=['La promesse d\'achat acceptée, avec ses annexes','La fiche descriptive de la propriété'];
 var PROJ={
- achat:['La promesse d\'achat acceptée, avec ses annexes','La fiche descriptive de la propriété','Une preuve de l\'origine de votre mise de fonds','Selon la propriété, le certificat de conformité de la fosse septique et l\'analyse de l\'eau, ou les frais de copropriété prévus','Pour un achat entre particuliers, le certificat de localisation et les derniers comptes de taxes municipales et scolaires'],
- invest:['La promesse d\'achat acceptée, avec ses annexes','La fiche descriptive de l\'immeuble','Les baux en vigueur et l\'état des revenus et dépenses','Les comptes de taxes municipales et scolaires','Les relevés hypothécaires de vos autres immeubles, s\'il y en a'],
- renou:['L\'avis de renouvellement ou le dernier relevé hypothécaire','Le dernier compte de taxes municipales','Un relevé de votre assurance habitation, si vous changez de prêteur'],
- refi:['Le dernier relevé hypothécaire','Le dernier compte de taxes municipales','Les relevés des dettes que vous voulez regrouper','Une idée de la valeur de votre propriété, par exemple une évaluation récente']
+ achat:ACHAT,
+ reno:ACHAT.concat(['Les soumissions ou devis détaillés des travaux']),
+ invest:['La promesse d\'achat acceptée, avec ses annexes','La fiche descriptive de l\'immeuble','Les baux en vigueur et les avis de renouvellement de bail de l\'immeuble que vous achetez','Les comptes de taxes municipales et scolaires de l\'immeuble que vous achetez'],
+ renou:['Le dernier relevé hypothécaire disponible','Le dernier compte de taxes municipales','Le dernier compte de taxes scolaires','Votre preuve d\'assurance habitation en vigueur'],
+ refi:['Le dernier relevé hypothécaire disponible','Le dernier compte de taxes municipales','Le dernier compte de taxes scolaires']
 };
+var MISEBASE='Les relevés des 90 derniers jours, seulement du ou des comptes qui prouvent votre mise de fonds disponible';
 var MISE={
  eco:[],
- reer:['Les relevés de votre REER des trois derniers mois, pour un retrait dans le cadre du RAP'],
- celi:['Les relevés de votre CELIAPP ou de votre CELI des trois derniers mois'],
- don:['Une lettre de don signée par le donateur','La preuve du dépôt des fonds dans votre compte'],
- vente:['La promesse d\'achat-vente ou l\'acte de vente de votre propriété actuelle']
+ reer:['Les relevés de votre REER des 90 derniers jours, pour un retrait dans le cadre du RAP'],
+ celi:['Les relevés de votre CELIAPP ou de votre CELI des 90 derniers jours'],
+ don:['Une lettre de don signée par le donateur'],
+ vente:['La promesse d\'achat-vente de votre propriété actuelle, avec toutes les annexes, et la lettre finale du prêteur de l\'acheteur pour son financement']
 };
+function pourCo(t){return 'Pour votre co-emprunteur, '+t.replace(/^Vos /,'ses ').replace(/^Votre /,'son ').replace(/^Une /,'une ').replace(/^La /,'la ').replace(/^Les /,'les ').replace('vos revenus','ses revenus').replace('si vous avez reçu','s\'il a reçu').replace('si vous recevez','s\'il reçoit')}
 function build(){
   var p=$('profil').value,j=$('projet').value,m=$('misef').value,c=$('co').value;
   var L=BASE.slice();
   L=L.concat(PROF[p]);
   L=L.concat(PROJ[j]);
-  if(j==='achat'||j==='invest')L=L.concat(MISE[m]);
-  if(c==='oui')L.push('Les mêmes documents pour votre co-emprunteur, selon son profil');
+  if(j==='achat'||j==='reno'||j==='invest'){L.push(MISEBASE);L=L.concat(MISE[m])}
+  if($('x_prop').checked||$('x_loc').checked)L.push('Pour chacune de vos autres propriétés, le dernier relevé hypothécaire disponible et les derniers comptes de taxes municipale et scolaire');
+  if($('x_loc').checked)L.push('Vos T776, vos baux en vigueur et les avis de renouvellement de bail');
+  if($('x_enf').checked)L.push('Vos relevés d\'allocations familiales, fédéral et provincial, de l\'année en cours');
+  if($('x_sep').checked)L.push('Votre entente de séparation ou votre jugement de divorce, avec la pension alimentaire');
+  if($('x_ae').checked)L.push('Vos T4E des deux dernières années');
+  if($('x_rp').checked)L.push('La lettre de confirmation de votre régime de retraite privé');
+  if(c==='oui'){
+    var pc=$('profilco').value;
+    if(pc==='meme'||pc===p)L.push('Les mêmes documents que vous, pour votre co-emprunteur');
+    else PROF[pc].forEach(function(t){L.push(pourCo(t))});
+  }
   return L;
 }
 function render(){
@@ -437,11 +452,12 @@ function count(){
   $('r-bar').style.width=(all.length?n/all.length*100:0)+'%';
 }
 function onProj(){
-  var j=$('projet').value,show=(j==='achat'||j==='invest');
+  var j=$('projet').value,show=(j==='achat'||j==='reno'||j==='invest');
   $('misewrap').hidden=!show;
+  $('cowrap').hidden=($('co').value!=='oui');
   render();
 }
-onInput(['profil','projet','misef','co'],onProj);
+onInput(['profil','projet','misef','co','profilco','x_prop','x_loc','x_enf','x_sep','x_ae','x_rp'],onProj);
 window.__t={build:build};
 onProj();
 })();</script>
