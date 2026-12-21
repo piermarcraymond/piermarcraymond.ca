@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 <title>Calculatrice de paiement hypothécaire | Pier-Marc Raymond</title>
 <meta name="description" content="Calculez le paiement de votre hypothèque selon le prix, la mise de fonds, le taux et l'amortissement. Calcul canadien, par mois ou aux deux semaines.">
 <link rel="canonical" href="https://piermarcraymond.ca/calculatrice-hypothecaire/">
@@ -347,7 +348,7 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
       <p style="color:var(--on-pine-muted)" id="r-freq">par mois</p>
       <dl style="margin-top:18px">
         <dt>Montant du prêt, prime comprise</dt><dd id="r-pret"></dd>
-        <dt>Prime d'assurance prêt hypothécaire</dt><dd id="r-prime"></dd>
+        <dt>Prime d'assurance prêt hypothécaire</dt><dd id="r-prime"></dd><dt id="t-pp">Taux de la prime</dt><dd id="r-pp" style="white-space:normal"></dd>
         <dt>Mise de fonds</dt><dd id="r-pct"></dd>
         <dt>Intérêts sur l'amortissement complet<span id="r-an"></span></dt><dd id="r-int"></dd>
         <dt>Total remboursé</dt><dd id="r-tot"></dd>
@@ -364,7 +365,7 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
   <div class="stack"><span class="eyebrow">À savoir</span><h2>Ce que le calcul inclut, et ce qu'il n'inclut pas</h2></div>
   <div class="prose">
     <p>Le calcul suit la méthode canadienne, avec un intérêt composé semestriellement, comme pour les prêts à taux fixe. Certains prêteurs composent les intérêts d'un taux variable mensuellement, alors le paiement réel d'un prêt à taux variable peut différer légèrement.</p>
-    <p>Avec moins de 20 % de mise de fonds, la prime d'assurance prêt hypothécaire est ajoutée au prêt selon les taux de la SCHL. Le résultat ne comprend ni les taxes municipales et scolaires, ni l'assurance habitation, ni les frais de copropriété. Les paiements accélérés correspondent au paiement mensuel divisé par deux ou par quatre, ce qui rembourse le prêt plus vite.</p>
+    <p>Avec moins de 20 % de mise de fonds, la prime d'assurance prêt hypothécaire est ajoutée au prêt selon les grilles des assureurs, soit la SCHL, Sagen et Canada Guaranty. Le résultat ne comprend ni les taxes municipales et scolaires, ni l'assurance habitation, ni les frais de copropriété. Les paiements accélérés correspondent au paiement mensuel divisé par deux ou par quatre, ce qui rembourse le prêt plus vite.</p>
     <p>C'est une estimation à titre indicatif. Elle ne constitue ni un conseil financier, ni une offre, ni un engagement de financement, et les conditions de votre prêteur prévalent. Pour un chiffre qui tient compte de votre situation réelle, parlons-en.</p>
   </div>
 </div></section>
@@ -390,7 +391,7 @@ function __fmtIn(e){var v=String(e.value).trim();if(!/^[0-9\s]+$/.test(v))return
     function num(v){v=String(v||'').replace(/[\s$]/g,'');if(/^\d{1,3}(,\d{3})+$/.test(v))v=v.replace(/,/g,'');v=v.replace(',','.');var n=parseFloat(v);return isNaN(n)?NaN:n}
   var money=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
   var money0=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
-  // Paiements par an et facteur (accéléré = paiement mensuel divisé par 2 ou 4)
+  // Méthode des prêteurs : régulier = mensuel × 12 ÷ N, accéléré = mensuel ÷ 2 ou ÷ 4
   var FREQ={mensuel:{n:12},bimensuel:{n:24},toutes2:{n:26},acc2:{n:26,acc:2},hebdo:{n:52},acc1:{n:52,acc:4}};
   function calc(P,ratePct,years,f){
     var r=ratePct/100, F=FREQ[f];
@@ -399,7 +400,7 @@ function __fmtIn(e){var v=String(e.value).trim();if(!/^[0-9\s]+$/.test(v))return
     var pm=iM===0?P/N:P*iM/(1-Math.pow(1+iM,-N)); // paiement mensuel
     var pay,i,nb;
     if(F.acc){pay=pm/F.acc; i=Math.pow(1+r/2,2/F.n)-1; nb=null;}
-    else{i=Math.pow(1+r/2,2/F.n)-1; nb=years*F.n; pay=i===0?P/nb:P*i/(1-Math.pow(1+i,-nb));}
+    else{i=Math.pow(1+r/2,2/F.n)-1; nb=null; pay=pm*12/F.n;}
     // Simulation du solde sur la durée réelle
     var bal=P,tot=0,k=0,paid=0,cap=years*F.n*2;
     while(bal>0.005&&k<cap){var intr=bal*i;var pp=Math.min(pay,bal+intr);bal=bal+intr-pp;tot+=intr;paid+=pp;k++;}
@@ -420,16 +421,16 @@ function __fmtIn(e){var v=String(e.value).trim();if(!/^[0-9\s]+$/.test(v))return
     $('r-pay').textContent=money.format(r.pay);
     $('r-freq').textContent={mensuel:'par mois',bimensuel:'deux fois par mois',toutes2:'aux deux semaines',acc2:'aux deux semaines, accéléré',hebdo:'par semaine',acc1:'par semaine, accéléré'}[f];
     $('r-pret').textContent=money0.format(P);
-    $('r-prime').textContent=prem>0?money0.format(prem):'Aucune';
+    $('r-prime').textContent=prem>0?money0.format(prem):'Aucune';$('t-pp').hidden=$('r-pp').hidden=!(prem>0);$('r-pp').textContent=prem>0?(prem/P0*100).toFixed(2).replace('.',',')+' % du prêt':'';
     $('r-pct').textContent=pct.toFixed(1).replace('.',',')+' %';
     $('r-int').textContent=money0.format(r.interest);
     $('r-tot').textContent=money0.format(r.total);
     $('r-bal').textContent=money0.format(r.balAt(term));
     $('r-terme').textContent=term+' an'+(term>1?'s':'');
-    $('r-an').textContent=r.count/r.per<yrs-0.01?(' (remboursé en environ '+(r.count/r.per).toFixed(1).replace('.',',')+' ans)'):'';
+    $('r-an').textContent=(FREQ[f].acc&&r.count/r.per<yrs-0.01)?(' (remboursé en environ '+(r.count/r.per).toFixed(1).replace('.',',')+' ans)'):'';
     var msgs=[];
     if(dp<md-0.5)msgs.push('La mise de fonds est sous le minimum exigé pour ce prix, soit '+money0.format(md)+'.');
-    if(pct<20&&price<1500000)msgs.push('Avec moins de 20 % de mise de fonds, une assurance prêt hypothécaire est exigée. Sa prime est ajoutée au prêt et comprise dans ce calcul. La taxe provinciale sur la prime se paie comptant chez le notaire.');
+    if(pct<20&&price<1500000)msgs.push('Avec moins de 20 % de mise de fonds, une assurance prêt hypothécaire est exigée. Sa prime est ajoutée au prêt et comprise dans ce calcul. La taxe provinciale sur la prime, soit '+money0.format(prem*0.09975)+' au taux de 9,975 % en vigueur dès le 1er janvier 2027 (9 % pour une signature en 2026), se paie comptant chez le notaire.');
     if(pct<20&&yrs>25)msgs.push('L\'amortissement de plus de 25 ans avec assurance est réservé aux premiers acheteurs et aux constructions neuves.');
     $('warn').textContent=msgs.join(' ');$('warn').hidden=msgs.length===0;
   }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 <title>Paiements additionnels sur l'hypothèque | Pier-Marc Raymond</title>
 <meta name="description" content="Voyez le temps et les intérêts économisés avec un paiement accéléré, un paiement additionnel ou un versement annuel sur votre hypothèque.">
 <link rel="canonical" href="https://piermarcraymond.ca/remboursement-accelere/">
@@ -322,7 +323,7 @@ ul.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--
 <section class="band" style="padding-top:0"><div class="wrap calc">
   <form class="form" onsubmit="return false" novalidate aria-label="Paramètres du calcul"><div class="field"><label for="solde">Solde hypothécaire</label><div class="unit"><input id="solde" inputmode="decimal" autocomplete="off" value="300000"><span>$</span></div></div><div class="field"><label for="taux">Taux d'intérêt</label><div class="unit"><input id="taux" inputmode="decimal" autocomplete="off" value="4,89"><span>%</span></div></div><div class="field"><label for="resty">Amortissement restant</label><div class="duo"><div class="unit"><input id="resty" inputmode="numeric" autocomplete="off" aria-label="Amortissement restant, années" value="25"><span>ans</span></div><div class="unit"><input id="restm" inputmode="numeric" autocomplete="off" aria-label="Amortissement restant, mois" value="0"><span>mois</span></div></div></div><div class="field"><label for="freq">Fréquence des paiements</label><select id="freq"><option value="12" selected>Mensuelle</option><option value="26a">Accélérée aux deux semaines</option><option value="26">Aux deux semaines</option><option value="24">Deux fois par mois</option><option value="52">Hebdomadaire</option></select></div><div class="field"><label for="extra">Paiement additionnel à chaque paiement</label><div class="unit"><input id="extra" inputmode="decimal" autocomplete="off" value="100"><span>$</span></div></div><div class="field"><label for="lump">Versement forfaitaire annuel</label><div class="unit"><input id="lump" inputmode="decimal" autocomplete="off" value="2000"><span>$</span></div><small>Versé une fois par année, le plus souvent permis jusqu'à une limite fixée par votre contrat.</small></div><div class="field"><label for="once">Versement forfaitaire unique, maintenant</label><div class="unit"><input id="once" inputmode="decimal" autocomplete="off" value="0"><span>$</span></div></div><p class="err full" id="err" role="alert"></p></form>
   <aside class="result" aria-live="polite"><div id="sortie"><span class="lab">Temps économisé</span><div class="big" id="r-sav">0</div><p style="color:var(--on-pine-muted)" id="r-new"></p>
-  <dl style="margin-top:18px"><dt>Intérêts économisés</dt><dd id="r-int"></dd><dt>Intérêts sans paiement additionnel</dt><dd id="r-i0"></dd><dt>Intérêts avec paiement additionnel</dt><dd id="r-i1"></dd><dt>Paiement régulier</dt><dd id="r-p0"></dd><dt>Nouveau paiement, versements ajoutés</dt><dd id="r-p1"></dd></dl>
+  <dl style="margin-top:18px"><dt>Intérêts économisés</dt><dd id="r-int"></dd><dt>Intérêts sans paiement additionnel</dt><dd id="r-i0"></dd><dt>Intérêts avec paiement additionnel</dt><dd id="r-i1"></dd><dt>Paiement régulier</dt><dd id="r-p0" style="white-space:normal"></dd><dt>Nouveau paiement, versements ajoutés</dt><dd id="r-p1" style="white-space:normal"></dd></dl>
   <p class="warn" id="warn" hidden></p></div>
     <div class="row"><a class="btn" href="https://bookings.cloud.microsoft/book/PierMarcRaymondCourtierhypothcaire@m3-grp.com/?ismsaljsauthenabled=true">Prendre rendez-vous</a></div>
     <a class="btn ghost" style="color:var(--on-pine);border-color:var(--on-pine)" href="https://www.multi-prets.com/fr/courtier-hypothecaire-pier-marc-raymond/demande-en-ligne/">Faire une demande en ligne</a>
@@ -389,7 +390,7 @@ function welcome(base,muni,yr){
 }
 
 function simul(P,r,years,n,acc,extra,lump,once){
-  var i=Math.pow(1+r/200,2/n)-1,pm=pmt(P,r,years),pay=acc?pm/2:(n===12?pm:(function(){var N=years*n;return i===0?P/N:P*i/(1-Math.pow(1+i,-N))})());
+  var i=Math.pow(1+r/200,2/n)-1,pm=pmt(P,r,years),pay=acc?pm/2:pm*12/n;
   var bal=Math.max(0,P-once),tot=0,k=0,cap=years*n*3;
   while(bal>0.005&&k<cap){
     var intr=bal*i,pp=Math.min(pay+extra,bal+intr);
